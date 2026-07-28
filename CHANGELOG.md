@@ -1,8 +1,20 @@
 # Changelog — SMS en Masse Make Integration
 
+## 1.0.6
+
+### Fixed
+
+- `listCampaigns`: corrected API path from `/sms` to `/v2/sms`
+- `listCampaigns`: added pagination using `page` parameter
+
+### Added
+
+- **Module**: Make an API Call — new universal module for arbitrary HTTP requests
+
 ## 1.0.5
 
 ### Make review compliance fixes
+
 - **Connection**: rename label to "SMS en Masse" (matches app name)
 - **Connection**: add `X-API-KEY` header explicitly in validation request (parameter was not used)
 - **Connection**: add `"editable": true` on `apiKey` parameter
@@ -17,6 +29,7 @@
 ## 1.0.4
 
 ### Fixed
+
 - `sendCampaignSms`: champs optionnels utilisent désormais `{{if(param; param; omit)}}` — les champs vides ne sont plus envoyés à l'API
 - `sendCampaignSms`: type de `sendAt` corrigé de `date` (ISO 8601) à `text`
 - `campaignStatus`: suppression de la propriété `statut_labels` invalide
@@ -26,6 +39,7 @@
 Initial release adapted from the Zapier integration v1.0.3.
 
 ### Features
+
 - **Module**: Send SMS Campaign — creates and sends an SMS campaign to one or more recipients
 - **Module**: Get Balance — retrieves available SMS credits on the account
 - **Module**: List Campaigns — lists SMS campaigns with pagination

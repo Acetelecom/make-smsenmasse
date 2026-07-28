@@ -148,6 +148,9 @@ if $INIT_MODE; then
   create_module "campaignStatus" 10 "SMS Campaign Status Updated" \
     "Triggers when a campaign SMS receives a delivery status update (DLR)."
 
+  create_module "makeAnApiCall" 4 "Make an API call" \
+    "Performs an arbitrary HTTP request to the SMS en Masse API. Use this module to call endpoints not covered by the other modules."
+
   ok "All resources initialised — APP_NAME=$APP_NAME  APP_VERSION=$APP_VERSION  CONN_NAME=$CONN_NAME"
 
   # Save resolved names for the push phase below
@@ -271,6 +274,21 @@ $CLI sdk-modules set-section \
   --module-name="campaignStatus" --section=interface \
   --body="$(cat modules/campaignStatus/interface.json)"
 ok "campaignStatus"
+
+log "Pushing module: makeAnApiCall..."
+$CLI sdk-modules set-section \
+  --app-name="$APP_NAME" --app-version="$APP_VERSION" \
+  --module-name="makeAnApiCall" --section=api \
+  --body="$(cat modules/makeAnApiCall/api.json)"
+$CLI sdk-modules set-section \
+  --app-name="$APP_NAME" --app-version="$APP_VERSION" \
+  --module-name="makeAnApiCall" --section=parameters \
+  --body="$(cat modules/makeAnApiCall/parameters.json)"
+$CLI sdk-modules set-section \
+  --app-name="$APP_NAME" --app-version="$APP_VERSION" \
+  --module-name="makeAnApiCall" --section=interface \
+  --body="$(cat modules/makeAnApiCall/interface.json)"
+ok "makeAnApiCall"
 
 log "Uploading app icon (512×512)..."
 ICON_B64=$(base64 < logo-512.png | tr -d '\n')

@@ -74,7 +74,7 @@
       },
       {
         "name": "makeAnApiCall",
-        "label": "Make an API Call",
+        "label": "Make an API call",
         "moduleType": "action",
         "codeFiles": {
           "api": "modules/makeAnApiCall/api.json",

@@ -2,14 +2,22 @@
   "url": "/sms",
   "method": "GET",
   "qs": {
-    "page":  "{{parameters.page}}",
-    "limit": "{{parameters.limit}}"
+    "limit": 100
   },
   "response": {
     "valid": "{{statusCode === 200}}",
-    "output": "{{body}}",
+    "iterate": "{{body}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}",
     "error": {
       "message": "[{{statusCode}}] {{ifempty(body.message; 'Error listing campaigns.')}}"
     }
+  },
+  "pagination": {
+    "qs": {
+      "page": "{{pagination.page}}"
+    },
+    "condition": "{{length(body) === 100}}"
   }
 }
+
