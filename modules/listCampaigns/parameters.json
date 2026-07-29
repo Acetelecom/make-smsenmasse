@@ -1,7 +1,7 @@
 [
   {
     "name": "limit",
-    "label": "Limit",
+    "label": "Results per page",
     "type": "uinteger",
     "required": false,
     "default": 10,

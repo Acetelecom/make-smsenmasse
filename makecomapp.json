@@ -1,6 +1,8 @@
 {
   "fileVersion": 1,
-  "generalCodeFiles": [],
+  "generalCodeFiles": [
+    "groups.json"
+  ],
   "origins": [
     {
       "label": "Production",
@@ -33,7 +35,7 @@
     "module": [
       {
         "name": "sendCampaignSms",
-        "label": "Send SMS Campaign",
+        "label": "Send an SMS campaign",
         "moduleType": "action",
         "codeFiles": {
           "api": "modules/sendCampaignSms/api.json",
@@ -44,7 +46,7 @@
       },
       {
         "name": "getBalance",
-        "label": "Get Balance",
+        "label": "Get balance",
         "moduleType": "action",
         "codeFiles": {
           "api": "modules/getBalance/api.json",
@@ -54,7 +56,7 @@
       },
       {
         "name": "listCampaigns",
-        "label": "List Campaigns",
+        "label": "List campaigns",
         "moduleType": "search",
         "codeFiles": {
           "api": "modules/listCampaigns/api.json",
@@ -65,7 +67,7 @@
       },
       {
         "name": "campaignStatus",
-        "label": "SMS Campaign Status Updated",
+        "label": "Watch SMS delivery status updates",
         "moduleType": "instant_trigger",
         "codeFiles": {
           "interface": "modules/campaignStatus/interface.json",

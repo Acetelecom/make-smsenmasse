@@ -1,6 +1,7 @@
 {
   "typeId": 9,
-  "label": "List Campaigns",
+  "group": "campaigns",
+  "label": "List campaigns",
   "description": "Lists SMS campaigns on your SMS en Masse account with optional pagination.",
   "public": true
 }

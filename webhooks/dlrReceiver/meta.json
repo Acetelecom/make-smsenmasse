@@ -1,6 +1,8 @@
 {
   "label": "DLR Receiver",
+  "description": "Receives delivery status updates for sent SMS campaigns (DLR). Use this webhook URL in the 'Webhook URL (DLR)' field of the 'Send an SMS campaign' module.",
   "type": "web",
+  "public": true,
   "detach": {
     "url": "/sms/webhook/detach",
     "method": "DELETE",

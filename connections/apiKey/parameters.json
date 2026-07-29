@@ -1,15 +1,15 @@
 [
   {
     "name": "apiKey",
-    "label": "API Key",
-    "type": "text",
+    "label": "API key",
+    "type": "password",
     "required": true,
     "editable": true,
     "help": "Available in your account settings: https://www.smsenmasse.fr/v1/account-settings — click \"Authentication\" and choose apiKeyAuth."
   },
   {
     "name": "accountLabel",
-    "label": "Account Label",
+    "label": "Account label",
     "type": "text",
     "required": false,
     "editable": true,

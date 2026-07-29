@@ -9,7 +9,7 @@
   },
   "response": {
     "error": {
-      "message": "[{{statusCode}}] {{ifempty(body.message; body.error; 'Unknown error')}}"
+      "message": "[{{statusCode}}] {{ifempty(body.message; body.errors)}}"
     }
   }
 }

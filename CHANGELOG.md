@@ -6,6 +6,8 @@
 
 - `listCampaigns`: corrected API path from `/sms` to `/v2/sms`
 - `listCampaigns`: added pagination using `page` parameter
+- `sendCampaignSms`: `sendAt` type fixed to `date` and formatting to `YYYY-MM-DD HH:mm:ss`
+- `base.json`: error format fixed to `[statusCode] {{ifempty(body.message; body.errors)}}`
 
 ### Added
 

@@ -1,9 +1,9 @@
 {
   "url": "{{parameters.url}}",
   "method": "{{parameters.method}}",
-  "headers": "{{if(parameters.headers; toCollection(parameters.headers; 'key'; 'value'); omit)}}",
-  "qs": "{{if(parameters.qs; toCollection(parameters.qs; 'key'; 'value'); omit)}}",
-  "body": "{{if(parameters.body; parameters.body; omit)}}",
+  "headers": "{{if(parameters.headers; toCollection(parameters.headers; 'key'; 'value'); undefined)}}",
+  "qs": "{{if(parameters.qs; toCollection(parameters.qs; 'key'; 'value'); undefined)}}",
+  "body": "{{if(parameters.body; parameters.body; undefined)}}",
   "response": {
     "output": "{{body}}",
     "error": {

@@ -1,6 +1,8 @@
 {
   "typeId": 4,
-  "label": "Get Balance",
+  "crud": "read",
+  "group": "campaigns",
+  "label": "Get balance",
   "description": "Retrieves the number of SMS credits available on your SMS en Masse account.",
   "public": true
 }

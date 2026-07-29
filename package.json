@@ -11,7 +11,7 @@
     "@makehq/cli": "^1.4.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "keywords": ["make", "integromat", "sms", "smsenmasse", "campaign", "marketing sms", "envoi sms"]
 }

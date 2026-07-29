@@ -15,22 +15,22 @@
   },
   {
     "name": "name",
-    "label": "Campaign Name",
+    "label": "Campaign name",
     "type": "text",
     "required": false,
     "help": "Internal name to identify the campaign in your SMS en Masse account."
   },
   {
     "name": "sender",
-    "label": "Sender Name",
+    "label": "Sender name",
     "type": "text",
     "required": false,
     "help": "3 to 11 characters, must start with a letter. Leave empty to use the default short number."
   },
   {
     "name": "sendAt",
-    "label": "Scheduled Send Date",
-    "type": "text",
+    "label": "Scheduled send date",
+    "type": "date",
     "required": false,
     "help": "Leave empty for immediate sending. Format: YYYY-MM-DD HH:mm:ss (example: 2026-01-15 14:30:00)"
   },
@@ -40,11 +40,11 @@
     "type": "text",
     "required": false,
     "default": "FR",
-    "help": "ISO 3166-1 alpha-2 country code. Example: FR, BE, CH."
+    "help": "ISO 3166-1 alpha-2 country code. Supports FR only."
   },
   {
     "name": "identifier",
-    "label": "Custom Identifier",
+    "label": "Custom identifier",
     "type": "text",
     "required": false,
     "help": "Your internal reference to find this campaign in your systems."
@@ -54,6 +54,6 @@
     "label": "Webhook URL (DLR)",
     "type": "url",
     "required": false,
-    "help": "URL to receive delivery status updates for each SMS. Use a Make webhook URL from an \"SMS Campaign Status Updated\" instant trigger module."
+    "help": "URL to receive delivery status updates for each SMS. Use a Make webhook URL from a \"Watch SMS delivery status updates\" instant trigger module."
   }
 ]
