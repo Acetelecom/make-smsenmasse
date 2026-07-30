@@ -4,5 +4,6 @@
   "group": "campaigns",
   "label": "Send an SMS campaign",
   "description": "Creates and sends an SMS campaign to one or more recipients via SMS en Masse.",
+  "connection": "apiKey",
   "public": true
 }

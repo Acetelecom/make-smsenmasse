@@ -6,13 +6,13 @@
     "message": "{{parameters.message}}",
     "name": "{{if(parameters.name; parameters.name; undefined)}}",
     "sender": "{{if(parameters.sender; parameters.sender; undefined)}}",
-    "sendAt": "{{if(parameters.sendAt; formatDate(parameters.sendAt; 'YYYY-MM-DD HH:mm:ss';'Europe/Paris); undefined)}}",
+    "sendAt": "{{if(parameters.sendAt; formatDate(parameters.sendAt; 'YYYY-MM-DD HH:mm:ss'; 'Europe/Paris'); undefined)}}",
     "country": "{{if(parameters.country; parameters.country; undefined)}}",
     "identifier": "{{if(parameters.identifier; parameters.identifier; undefined)}}",
     "webhookUrl": "{{if(parameters.webhookUrl; parameters.webhookUrl; undefined)}}"
   },
   "response": {
-    "valid": "{{statusCode === 201 || statusCode === 200}}",
+    "valid": "{{statusCode == 200 or statusCode == 201}}",
     "output": "{{body}}",
     "error": {
       "message": "[{{statusCode}}] {{ifempty(body.message; 'Error sending campaign.')}}"

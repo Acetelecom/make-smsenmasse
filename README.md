@@ -19,10 +19,10 @@ Send SMS campaigns, check your credit balance, and list your campaigns directly 
 
 ---
 
-## Prerequisites
+## Installation & Availability
 
-- A [Make](https://www.make.com) account
-- An **SMS en Masse** account with an API key → [Sign up free](https://www.smsenmasse.fr/v1/public/register/) (20 free SMS included)
+- **Invitation Link**: During testing and private review, SMS en Masse is installed via the official invitation link.
+- **Authentication**: Requires a valid user API key from your SMS en Masse account (`X-API-KEY`).
 
 ---
 
@@ -31,6 +31,10 @@ Send SMS campaigns, check your credit balance, and list your campaigns directly 
 API Key authentication. Your key is sent via the `X-API-KEY` header on every request.
 
 Find your API key in your SMS en Masse account under **Settings → Authentication → apiKeyAuth**.
+
+> [!NOTE]
+> **Status 1.0.7 (Tested & Verified)**:
+> The **Get Balance** module has been tested live in Make scenarios (29/07 at 16:23). It executes as scheduled and accurately returns account credits (`SMS Credits Available: 257`).
 
 ---
 

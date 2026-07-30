@@ -5,7 +5,7 @@
     "limit": 100
   },
   "response": {
-    "valid": "{{statusCode === 200}}",
+    "valid": "{{statusCode == 200}}",
     "iterate": "{{body}}",
     "output": "{{item}}",
     "limit": "{{parameters.limit}}",
@@ -17,7 +17,7 @@
     "qs": {
       "page": "{{pagination.page}}"
     },
-    "condition": "{{length(body) === 100}}"
+    "condition": "{{length(body) == 100}}"
   }
 }
 

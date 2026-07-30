@@ -1,5 +1,5 @@
 {
-  "url": "/sms/balance",
+  "url": "https://api.smsenmasse.fr/api/v1/sms/balance",
   "method": "GET",
   "headers": {
     "X-API-KEY": "{{connection.apiKey}}"
@@ -8,7 +8,7 @@
     "sanitize": ["request.headers.X-API-KEY"]
   },
   "response": {
-    "valid": "{{statusCode === 200}}",
+    "valid": "{{statusCode == 200}}",
     "metadata": {
       "type": "text",
       "value": "{{connection.accountLabel}}"

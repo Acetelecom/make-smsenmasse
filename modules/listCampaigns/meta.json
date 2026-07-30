@@ -3,5 +3,6 @@
   "group": "campaigns",
   "label": "List campaigns",
   "description": "Lists SMS campaigns on your SMS en Masse account with optional pagination.",
+  "connection": "apiKey",
   "public": true
 }
