@@ -32,7 +32,7 @@
     "label": "Scheduled send date",
     "type": "date",
     "required": false,
-    "help": "Leave empty for immediate sending. Format: YYYY-MM-DD HH:mm:ss (example: 2026-01-15 14:30:00)"
+    "help": "Leave empty for immediate sending."
   },
   {
     "name": "country",

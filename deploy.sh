@@ -125,31 +125,34 @@ if $INIT_MODE; then
   log "Creating modules..."
 
   create_module() {
-    local name=$1 typeid=$2 label=$3 desc=$4
-    $CLI sdk-modules create \
+    local name=$1 typeid=$2 label=$3 desc=$4 conn=${5:-} hook=${6:-}
+    local cmd=("$CLI" sdk-modules create \
       --app-name="$APP_NAME" \
       --app-version="$APP_VERSION" \
       --name="$name" \
       --type-id="$typeid" \
       --label="$label" \
-      --description="$desc" 2>&1 || log "Module $name: create failed or already exists — continuing."
+      --description="$desc")
+    [[ -n "$conn" ]] && cmd+=("--connection=$conn")
+    [[ -n "$hook" ]] && cmd+=("--webhook=$hook")
+    "${cmd[@]}" 2>&1 || log "Module $name: create failed or already exists — continuing."
     ok "Module: $name"
   }
 
   create_module "sendCampaignSms" 4 "Send SMS Campaign" \
-    "Creates and sends an SMS campaign to one or more recipients via SMS en Masse."
+    "Creates and sends an SMS campaign to one or more recipients via SMS en Masse." "$CONN_NAME"
 
   create_module "getBalance" 4 "Get Balance" \
-    "Retrieves the number of SMS credits available on your SMS en Masse account."
+    "Retrieves the number of SMS credits available on your SMS en Masse account." "$CONN_NAME"
 
   create_module "listCampaigns" 9 "List Campaigns" \
-    "Lists SMS campaigns on your SMS en Masse account with optional pagination."
+    "Lists SMS campaigns on your SMS en Masse account with optional pagination." "$CONN_NAME"
 
   create_module "campaignStatus" 10 "SMS Campaign Status Updated" \
-    "Triggers when a campaign SMS receives a delivery status update (DLR)."
+    "Triggers when a campaign SMS receives a delivery status update (DLR)." "" "$HOOK_NAME"
 
   create_module "makeAnApiCall" 4 "Make an API call" \
-    "Performs an arbitrary HTTP request to the SMS en Masse API. Use this module to call endpoints not covered by the other modules."
+    "Performs an arbitrary HTTP request to the SMS en Masse API. Use this module to call endpoints not covered by the other modules." "$CONN_NAME"
 
   ok "All resources initialised — APP_NAME=$APP_NAME  APP_VERSION=$APP_VERSION  CONN_NAME=$CONN_NAME"
 

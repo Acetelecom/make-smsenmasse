@@ -7,7 +7,7 @@
   "response": {
     "output": "{{body}}",
     "error": {
-      "message": "[{{statusCode}}] {{ifempty(body.message; 'API call failed.')}}"
+      "message": "[{{statusCode}}] {{ifempty(body.message; ifempty(body.error; 'API call failed.'))}}"
     }
   }
 }
