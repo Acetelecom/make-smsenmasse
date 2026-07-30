@@ -28,7 +28,7 @@ Send SMS campaigns, check your credit balance, and list your campaigns directly 
 
 ## Authentication
 
-API Key authentication. Your key is sent via the `X-API-KEY` header on every request.
+API Key authentication. Your key is sent via the `x-api-key` header on every request.
 
 Find your API key in your SMS en Masse account under **Settings → Authentication → apiKeyAuth**.
 
@@ -73,13 +73,14 @@ The workflow `.github/workflows/deploy-make.yml` auto-deploys on every push to `
 
 **One-time setup** (repo Settings → Secrets → Actions):
 
-| Secret | Value |
-|---|---|
-| `MAKE_API_KEY` | Your Make API key |
-| `MAKE_ZONE` | Your Make zone (e.g. `eu1.make.com`) |
+| Secret          | Value                                         |
+| --------------- | --------------------------------------------- |
+| `MAKE_API_KEY`  | Your Make API key                             |
+| `MAKE_ZONE`     | Your Make zone (e.g. `eu1.make.com`)          |
 | `MAKE_APP_NAME` | Internal app name on Make (e.g. `smsenmasse`) |
 
 **Bootstrap** (first deployment):
+
 1. Go to **Actions → Deploy to Make → Run workflow**
 2. Select mode = `init`
 3. Run
@@ -95,6 +96,7 @@ The CLI and CI/CD handle **code deployment** only. The publication process requi
 ### Step 1 — Prepare test scenarios
 
 Before submitting for review, Make requires:
+
 - Every module used in **at least one test scenario** on your account
 - Test scenarios **run immediately** before requesting review
 - Execution logs **must not contain** personal or sensitive data
@@ -107,6 +109,7 @@ This splits the app into a development version (only you) and a public version (
 ### Step 3 — Request review
 
 A **Review** tab appears after publishing. Fill in:
+
 - API documentation link → [https://www.smsenmasse.fr/docs](https://www.smsenmasse.fr/docs)
 - Links to your test scenarios
 - App categories: `marketing`, `communication`
@@ -163,12 +166,12 @@ make-smsenmasse/
 
 ## Module type IDs
 
-| Module | type-id | Make type |
-|---|---|---|
-| `sendCampaignSms` | 4 | Action |
-| `getBalance` | 4 | Action |
-| `listCampaigns` | 9 | Search |
-| `campaignStatus` | 10 | Instant Trigger |
+| Module            | type-id | Make type       |
+| ----------------- | ------- | --------------- |
+| `sendCampaignSms` | 4       | Action          |
+| `getBalance`      | 4       | Action          |
+| `listCampaigns`   | 9       | Search          |
+| `campaignStatus`  | 10      | Instant Trigger |
 
 ---
 

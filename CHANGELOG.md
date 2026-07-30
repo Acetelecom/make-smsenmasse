@@ -31,10 +31,10 @@
 ### Make review compliance fixes
 
 - **Connection**: rename label to "SMS en Masse" (matches app name)
-- **Connection**: add `X-API-KEY` header explicitly in validation request (parameter was not used)
+- **Connection**: add `x-api-key` header explicitly in validation request (parameter was not used)
 - **Connection**: add `"editable": true` on `apiKey` parameter
 - **Connection**: add optional `accountLabel` parameter + metadata for connection identification
-- **Connection**: add log sanitization for `X-API-KEY` header
+- **Connection**: add log sanitization for `x-api-key` header
 - **Connection**: improve error format to `[statusCode] message`
 - **Modules**: set `"public": true` on all 4 modules (Get Balance, List Campaigns, Send SMS Campaign, SMS Campaign Status Updated)
 - **Modules**: standardize error format to `[{{statusCode}}] {{body.message}}` across all modules
@@ -59,4 +59,4 @@ Initial release adapted from the Zapier integration v1.0.3.
 - **Module**: Get Balance — retrieves available SMS credits on the account
 - **Module**: List Campaigns — lists SMS campaigns with pagination
 - **Trigger**: SMS Campaign Status Updated — instant trigger (webhook) for DLR delivery updates
-- API Key authentication via `X-API-KEY` header
+- API Key authentication via `x-api-key` header

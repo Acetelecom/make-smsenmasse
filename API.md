@@ -13,7 +13,7 @@ All requests require an API key passed via the `X-API-KEY` header.
 Every request must include:
 
 ```
-X-API-KEY: <your-api-key>
+x-api-key: <your-api-key>
 Content-Type: application/json
 ```
 
@@ -31,16 +31,16 @@ Creates and sends an SMS campaign to one or more recipients.
 
 **Request body:**
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `recipients` | string | Yes | French phone numbers in international format, comma-separated (e.g. `33645332637,33667656608`). **Only French numbers (+33) are supported as recipients.** |
-| `message` | string | Yes | SMS content. Max 160 characters per SMS; longer messages are split automatically. |
-| `name` | string | No | Internal campaign name |
-| `sender` | string | No | Sender name (3–11 characters, must start with a letter). Defaults to a short number. |
-| `sendAt` | string | No | Scheduled send date. Format: `YYYY-MM-DD HH:mm:ss`. Omit for immediate sending. |
-| `country` | string | No | ISO 3166-1 alpha-2 country code (default: `FR`) |
-| `identifier` | string | No | Custom internal reference |
-| `webhookUrl` | string | No | URL to receive delivery status updates (DLR) via POST |
+| Field        | Type   | Required | Description                                                                                                                                                |
+| ------------ | ------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `recipients` | string | Yes      | French phone numbers in international format, comma-separated (e.g. `33645332637,33667656608`). **Only French numbers (+33) are supported as recipients.** |
+| `message`    | string | Yes      | SMS content. Max 160 characters per SMS; longer messages are split automatically.                                                                          |
+| `name`       | string | No       | Internal campaign name                                                                                                                                     |
+| `sender`     | string | No       | Sender name (3–11 characters, must start with a letter). Defaults to a short number.                                                                       |
+| `sendAt`     | string | No       | Scheduled send date. Format: `YYYY-MM-DD HH:mm:ss`. Omit for immediate sending.                                                                            |
+| `country`    | string | No       | ISO 3166-1 alpha-2 country code (default: `FR`)                                                                                                            |
+| `identifier` | string | No       | Custom internal reference                                                                                                                                  |
+| `webhookUrl` | string | No       | URL to receive delivery status updates (DLR) via POST                                                                                                      |
 
 **Example request:**
 
@@ -66,11 +66,11 @@ POST /sms
 
 **Error codes:**
 
-| Code | Description |
-|---|---|
-| `400` | Invalid or missing API key |
-| `401` | Invalid or missing API key |
-| `403` | Forbidden |
+| Code  | Description                                    |
+| ----- | ---------------------------------------------- |
+| `400` | Invalid or missing API key                     |
+| `401` | Invalid or missing API key                     |
+| `403` | Forbidden                                      |
 | `422` | Invalid SMS parameters or insufficient credits |
 
 ---
@@ -99,10 +99,10 @@ Returns a paginated list of SMS campaigns.
 
 **Query parameters:**
 
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `page` | integer | No | Page number, starting at 1 (default: 1) |
-| `limit` | integer | No | Results per page, max 100 (default: 20) |
+| Parameter | Type    | Required | Description                             |
+| --------- | ------- | -------- | --------------------------------------- |
+| `page`    | integer | No       | Page number, starting at 1 (default: 1) |
+| `limit`   | integer | No       | Results per page, max 100 (default: 20) |
 
 **Example:**
 
@@ -131,17 +131,17 @@ GET /sms?page=1&limit=20
 
 **Campaign states:**
 
-| State | Description |
-|---|---|
-| `-3` | OTP verification |
-| `-2` | BAT (test send) |
-| `-1` | Draft |
-| `0` | Scheduled |
-| `1` | Sent |
-| `2` | Delivered |
-| `3–5` | Failed |
-| `6` | Excluded |
-| `7` | Filtered |
+| State | Description      |
+| ----- | ---------------- |
+| `-3`  | OTP verification |
+| `-2`  | BAT (test send)  |
+| `-1`  | Draft            |
+| `0`   | Scheduled        |
+| `1`   | Sent             |
+| `2`   | Delivered        |
+| `3–5` | Failed           |
+| `6`   | Excluded         |
+| `7`   | Filtered         |
 
 ---
 
@@ -160,12 +160,12 @@ When `webhookUrl` is provided in a campaign, SMS en Masse POSTs a delivery updat
 }
 ```
 
-| Field | Type | Description |
-|---|---|---|
-| `event` | string | Always `"dlr"` |
-| `id_message` | integer | Campaign ID |
-| `statut` | integer | Delivery status code (see campaign states above) |
-| `numero` | string | Recipient phone number |
+| Field        | Type    | Description                                      |
+| ------------ | ------- | ------------------------------------------------ |
+| `event`      | string  | Always `"dlr"`                                   |
+| `id_message` | integer | Campaign ID                                      |
+| `statut`     | integer | Delivery status code (see campaign states above) |
+| `numero`     | string  | Recipient phone number                           |
 
 ---
 
