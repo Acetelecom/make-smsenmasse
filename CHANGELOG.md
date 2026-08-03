@@ -1,5 +1,14 @@
 # Changelog — SMS en Masse Make Integration
 
+## 1.0.10 (2026-08-05)
+
+### Fixed
+
+- `listCampaigns`: corrected `iterate` path to `body.data`
+- `listCampaigns`: corrected pagination condition to `length(body.data) == 100`
+- `makeAnApiCall`: improved error message format
+- `base.json`: updated error format to use `body.info`
+
 ## 1.0.9 (2026-08-04)
 
 ### Fixed

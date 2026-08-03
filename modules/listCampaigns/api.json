@@ -6,7 +6,7 @@
   },
   "response": {
     "valid": "{{statusCode == 200}}",
-    "iterate": "{{body}}",
+    "iterate": "{{body.data}}",
     "output": "{{item}}",
     "limit": "{{parameters.limit}}",
     "error": {
@@ -17,7 +17,7 @@
     "qs": {
       "page": "{{pagination.page}}"
     },
-    "condition": "{{length(body) == 100}}"
+    "condition": "{{length(body.data) == 100}}"
   }
 }
 

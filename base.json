@@ -10,7 +10,7 @@
   "response": {
     "valid": "{{!length(body.errors)}}",
     "error": {
-      "message": "[{{statusCode}}] {{ifempty(body.message; body.errors)}}"
+      "message": "[{{statusCode}}] {{ifempty(body.info; 'Unknown error')}}"
     }
   }
 }
