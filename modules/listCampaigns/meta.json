@@ -2,7 +2,7 @@
   "typeId": 9,
   "group": "campaigns",
   "label": "List campaigns",
-  "description": "Lists SMS campaigns on your SMS en Masse account with optional pagination.",
+  "description": "Lists SMS campaigns on your SMS en Masse account with optional pagination. See : https://api.smsenmasse.fr/docs#models/CampagnesmsState",
   "connection": "apiKey",
   "public": true
 }

@@ -4,5 +4,5 @@
   "label": "Watch SMS delivery status updates",
   "description": "Triggers when a campaign SMS receives a delivery status update (DLR). Copy the webhook URL provided by Make and paste it in the \"Webhook URL (DLR)\" field of the \"Send an SMS campaign\" module.",
   "webhook": "dlrReceiver",
-  "public": true
+  "public": false
 }
