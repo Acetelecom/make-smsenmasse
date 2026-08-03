@@ -148,9 +148,6 @@ if $INIT_MODE; then
   create_module "listCampaigns" 9 "List Campaigns" \
     "Lists SMS campaigns on your SMS en Masse account with optional pagination." "$CONN_NAME"
 
-  create_module "campaignStatus" 10 "SMS Campaign Status Updated" \
-    "Triggers when a campaign SMS receives a delivery status update (DLR)." "" "$HOOK_NAME"
-
   create_module "makeAnApiCall" 4 "Make an API call" \
     "Performs an arbitrary HTTP request to the SMS en Masse API. Use this module to call endpoints not covered by the other modules." "$CONN_NAME"
 
@@ -270,13 +267,6 @@ $CLI sdk-modules set-section \
   --module-name="listCampaigns" --section=interface \
   --body="$(cat modules/listCampaigns/interface.json)"
 ok "listCampaigns"
-
-log "Pushing module: campaignStatus..."
-$CLI sdk-modules set-section \
-  --app-name="$APP_NAME" --app-version="$APP_VERSION" \
-  --module-name="campaignStatus" --section=interface \
-  --body="$(cat modules/campaignStatus/interface.json)"
-ok "campaignStatus"
 
 log "Pushing module: makeAnApiCall..."
 $CLI sdk-modules set-section \

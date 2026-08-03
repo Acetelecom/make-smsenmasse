@@ -1,16 +1,41 @@
 # Changelog — SMS en Masse Make Integration
 
+## 1.0.10 (2026-08-05)
+
+### Fixed
+
+- `listCampaigns`: corrected `iterate` path to `body.data`
+- `listCampaigns`: corrected pagination condition to `length(body.data) == 100`
+- `makeAnApiCall`: improved error message format
+- `base.json`: updated error format to use `body.info`
+
+## 1.0.9 (2026-08-04)
+
+### Fixed
+
+- `campaignStatus`: module made private
+- `dlrReceiver`: module made private
+
+## 1.0.8 (2026-07-31)
+
+### Fixed
+
+- Fix base.json error format
+
 ## 1.0.7 (2026-07-29)
 
 ### Added
+
 - Application SMS en Masse disponible via le lien d'invitation sur Make.
 - Authentification requérant une clé API utilisateur SMS en Masse (`X-API-KEY`).
 
 ### Fixed
+
 - Correction du problème d'affichage du champ Connection en associant explicitement `smsenmasse-gppwdf` à tous les modules.
 - Correction de l'erreur "Invalid URL" sur la validation de connexion en passant l'URL absolue `https://api.smsenmasse.fr/api/v1/sms/balance` dans `connections/apiKey/api.json`.
 
 ### Verified
+
 - **Get Balance** : Testé avec succès en conditions réelles dans l'éditeur de scénario Make le 29/07/2026 à 16:23. Données reçues avec succès : `"SMS Credits Available: 257"`.
 
 ## 1.0.6

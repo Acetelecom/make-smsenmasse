@@ -23,15 +23,6 @@
         }
       }
     ],
-    "webhook": [
-      {
-        "name": "dlrReceiver",
-        "label": "DLR Receiver",
-        "codeFiles": {
-          "api": "webhooks/dlrReceiver/meta.json"
-        }
-      }
-    ],
     "module": [
       {
         "name": "sendCampaignSms",
@@ -63,15 +54,6 @@
           "parameters": "modules/listCampaigns/parameters.json",
           "interface": "modules/listCampaigns/interface.json",
           "meta": "modules/listCampaigns/meta.json"
-        }
-      },
-      {
-        "name": "campaignStatus",
-        "label": "Watch SMS delivery status updates",
-        "moduleType": "instant_trigger",
-        "codeFiles": {
-          "interface": "modules/campaignStatus/interface.json",
-          "meta": "modules/campaignStatus/meta.json"
         }
       },
       {
