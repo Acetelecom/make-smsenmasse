@@ -15,7 +15,7 @@
     "valid": "{{statusCode == 200 or statusCode == 201}}",
     "output": "{{body}}",
     "error": {
-      "message": "[{{statusCode}}] {{ifempty(body.message; 'Error sending campaign.')}}"
+      "message": "[{{statusCode}}] {{ifempty(body.info; 'Error sending campaign.')}}"
     }
   }
 }
